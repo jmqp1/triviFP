@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>TriviFP · Modo docente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div>
+    <p class="eyebrow">FP Básica · Módulo 3030 · RA1</p>
+    <h1>TriviFP: Configura tu Equipo</h1>
+    <p class="subtitle">Versión estable con banco ampliado, exportación CSV y modo docente.</p>
+  </div>
+  <div class="header-actions">
+    <button id="btn-teacher-top" class="ghost-btn">Modo docente</button>
+    <button id="btn-reset" class="ghost-btn">Reiniciar</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section id="setup-screen" class="card setup-card">
+    <h2>Configurar partida</h2>
+    <div class="form-grid">
+      <label>Número de equipos<input id="team-count" type="number" min="2" max="8" value="2"></label>
+      <label>Modo de categorías<select id="category-mode"><option value="4">Rápido · 4 categorías</option><option value="6">Completo · 6 categorías</option></select></label>
+      <label>Objetivo de quesitos<input id="target-wedges" type="number" min="2" max="6" value="4"></label>
+      <label>Tiempo por pregunta<select id="time-limit"><option value="0">Sin límite</option><option value="30">30 segundos</option><option value="45" selected>45 segundos</option><option value="60">60 segundos</option></select></label>
+    </div>
+    <div id="team-name-fields" class="team-name-fields"></div>
+    <div class="setup-actions">
+      <button id="btn-start" class="primary-btn">Empezar partida</button>
+      <button id="btn-teacher" class="secondary-btn secondary-inline">Abrir modo docente</button>
+    </div>
+  </section>
+
+  <section id="game-screen" class="game-screen hidden">
+    <aside class="card sidebar">
+      <h2>Equipos</h2>
+      <div id="scoreboard" class="scoreboard"></div>
+      <div class="turn-panel"><p class="label">Turno actual</p><h3 id="current-team-name"></h3><p id="turn-status">Elige una categoría para responder.</p></div>
+      <button id="btn-random-category" class="secondary-btn">Categoría aleatoria</button>
+      <button id="btn-export" class="ghost-btn export-btn">Exportar resultados CSV</button>
+    </aside>
+    <section class="main-game">
+      <div class="card board-card"><div class="board-header"><div><p class="eyebrow">Categorías</p><h2>Elige casilla</h2></div><div id="timer" class="timer">--</div></div><div id="category-board" class="category-board"></div></div>
+      <div id="question-card" class="card question-card hidden"><div class="question-meta"><span id="question-category" class="pill">Categoría</span><span id="question-difficulty" class="pill muted">Nivel</span></div><h2 id="question-text"></h2><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><div class="actions"><button id="btn-next-turn" class="primary-btn hidden">Siguiente turno</button><button id="btn-skip" class="ghost-btn">Pasar pregunta</button></div></div>
+    </section>
+  </section>
+</main>
+
+<section id="teacher-panel" class="teacher-panel hidden">
+  <div class="teacher-content card">
+    <div class="teacher-header"><div><p class="eyebrow">Modo docente</p><h2>Editar banco de preguntas</h2><p class="subtitle">Los cambios se guardan en este navegador mediante localStorage.</p></div><button id="btn-close-teacher" class="ghost-btn">Cerrar</button></div>
+    <div class="teacher-grid">
+      <div>
+        <h3 id="teacher-form-title">Nueva pregunta</h3>
+        <label>Categoría<select id="teacher-category"></select></label>
+        <label>Dificultad<select id="teacher-difficulty"><option>Básica</option><option>Media</option><option>Reto</option></select></label>
+        <label>Pregunta<textarea id="teacher-question" rows="3"></textarea></label>
+        <label>Respuesta A<input id="teacher-a0"></label>
+        <label>Respuesta B<input id="teacher-a1"></label>
+        <label>Respuesta C<input id="teacher-a2"></label>
+        <label>Respuesta D<input id="teacher-a3"></label>
+        <label>Respuesta correcta<select id="teacher-correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+        <label>Explicación<textarea id="teacher-explanation" rows="3"></textarea></label>
+        <div class="teacher-actions"><button id="btn-save-question" class="primary-btn">Guardar pregunta</button><button id="btn-clear-question" class="ghost-btn">Limpiar</button></div>
+      </div>
+      <div>
+        <div class="teacher-list-header"><h3>Banco actual</h3><p id="teacher-count" class="subtitle"></p></div>
+        <div id="teacher-list" class="teacher-list"></div>
+        <div class="teacher-actions bottom-actions"><button id="btn-export-bank" class="ghost-btn">Exportar banco JSON</button><button id="btn-restore-bank" class="ghost-btn danger-text">Restaurar banco inicial</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="winner-modal" class="modal hidden"><div class="modal-content"><p class="eyebrow">Partida finalizada</p><h2 id="winner-title"></h2><p id="winner-message"></p><div class="modal-actions"><button id="btn-play-again" class="primary-btn">Jugar otra vez</button><button id="btn-export-final" class="ghost-btn">Exportar CSV</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
